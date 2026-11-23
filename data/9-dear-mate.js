@@ -757,7 +757,8 @@ const projectData = {
     {
       title: '개발 타임라인',
       content:
-        T('<th>단계</th><th>내용</th>',
+        T('단계별 진행 흐름',
+          '<th>단계</th><th>내용</th>',
           '<tr><td>1 — 문제 정의 / 기획</td>' +
           '<td>서브컬쳐 · AI 캐릭터 시장 조사 → Zeta · Character.AI 분석 → 사용자 불만 n=81 코딩 →<br>' +
           '"채팅 부족"이 아닌 <strong>관계의 연속성</strong> 문제로 정의 → 지훈 Persona 기획 →<br>' +
