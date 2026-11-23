@@ -83,7 +83,7 @@ const projectData = {
 
     'Backend Django Channels SSE API와 연동하여 실시간 스트리밍 답변을 구현하고, ' +
     'AI SDK UIMessage 형식으로 변환하는 BFF 흐름을 적용했습니다. ' +
-    '또한 음성 입력 상태, TTS 응답 상태, Agent trace 정보를 확인할 수 있는 사용자 경험을 개발했습니다.',
+    '음성 입력과 답변 읽어주기의 진행 상태를 화면에 표시하고, 에이전트의 처리 과정도 확인할 수 있도록 했습니다.',
 
   keyPoints: [
     'Next.js App Router 기반 AI 상담 UI 개발',

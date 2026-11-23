@@ -2,8 +2,8 @@ const projectData = {
   id: '6-sk-aicamp',
   number: '06',
   title: 'SK Networks Family AI 캠프',
-  subtitle: 'AI·ML 개발자 과정 — 데이터 수집부터 딥러닝까지',
-  impact: 'Python 기반 머신러닝/딥러닝 프로젝트 2건 완성 및 실무 역량 개발',
+  subtitle: 'AI·ML 개발자 과정 — 데이터 분석부터 AI 웹 서비스 개발까지',
+  impact: 'RAG·멀티모달 모델 실습과 Django 웹 서비스 개발',
   pills: [
     'Python',
     'Machine Learning',
@@ -23,12 +23,16 @@ const projectData = {
     'NLTK',
     'spaCy',
     'KSS',
-    'LLM'
+    'LLM',
+    'PyTorch',
+    'LangGraph',
+    'Django',
+    'AWS'
   ],
   overview: {
     title: 'Overview',
     brief: 'SK Networks에서 진행한 AI·ML 개발자 과정 부트캠프',
-    description: 'SK Networks에서 운영하는 Family AI 캠프에 참가하여 Python 기반의 머신러닝과 딥러닝 전 과정을 체계적으로 학습했습니다.<br><br>데이터 수집부터 모델 배포까지의 전체 머신러닝 파이프라인을 학습하고 실습했습니다. Python 기반의 데이터 처리(Pandas, NumPy), 시각화(Matplotlib, Seaborn), 머신러닝(Scikit-learn), 딥러닝(TensorFlow, Keras) 등 실무에 필요한 핵심 라이브러리와 기술을 습득했습니다.<br><br>교육 과정은 Python과 Git으로 시작해 Streamlit 앱 제작, MySQL · ERD Cloud 기반 데이터베이스 설계, Selenium 웹 크롤링을 거쳐 NumPy · Pandas · Matplotlib · Seaborn으로 데이터를 분석했습니다. 이후 scikit-learn으로 머신러닝과 클러스터링을, TensorFlow · Keras로 딥러닝 모델을 만들고 Optuna로 하이퍼파라미터를 튜닝했으며, NLTK · spaCy · KSS로 자연어 데이터를 전처리한 뒤 자연어 딥러닝과 LLM · 프롬프트 엔지니어링까지 학습했습니다.<br><br>팀 프로젝트 5건을 완성하면서 협업과 문제 해결 능력을 키웠습니다.'
+    description: 'Python으로 데이터를 수집·분석하고, 수업에서 배운 모델은 Google Colab 등의 실습 환경에서 직접 실행해 결과를 확인했습니다. 문서 검색에 기반한 답변 생성(RAG)을 익힌 뒤 이미지와 영상으로 검색 대상을 넓히고 답변 품질을 평가했습니다.<br><br>웹 과정에서는 브라우저에서 API를 호출하고 Django로 챗봇을 만들었습니다. 이어 Linux의 기본 조작과 AWS의 권한 관리 및 네트워크 구성을 학습했습니다.'
   },
   metaInfo: [
     {
@@ -46,24 +50,18 @@ const projectData = {
   ],
   links: [
     {
-      text: 'SKNETWORKS AICAMP',
+      text: '팀 프로젝트 저장소',
       url: 'https://github.com/orgs/SKNETWORKS-FAMILY-AICAMP'
     }
   ],
-  keyDetails: '데이터 수집부터 모델 배포까지, 머신러닝 · 딥러닝 · 자연어 처리 · LLM 전 과정을 실습 중심으로 학습',
+  keyDetails: '학습 과정 01–12',
   keyPoints: [
-    'Python 기반 데이터 처리 및 분석',
-    '머신러닝 알고리즘 학습 및 구현',
-    '신경망과 딥러닝 모델 개발',
-    'NLP와 고급 딥러닝 기법 습득',
-    '팀 기반 프로젝트 5건 완수',
-    '모델 평가 및 배포 실습',
-    'Python · Git 기초와 Streamlit 앱 제작',
-    'MySQL · ERD Cloud 데이터베이스 설계, Selenium 웹 크롤링',
-    'NumPy · Pandas · Matplotlib · Seaborn 데이터 분석과 시각화',
-    'scikit-learn 머신러닝 · 클러스터링',
-    'TensorFlow · Keras 딥러닝 모델 학습과 Optuna 하이퍼파라미터 튜닝',
-    'NLTK · spaCy · KSS 자연어 처리, 자연어 딥러닝 · LLM · 프롬프트 엔지니어링'
+    '01–04 · 데이터 기초 — Python 기초, MySQL 쿼리와 트랜잭션, OpenAPI·웹 크롤링, Pandas를 활용한 탐색적 데이터 분석과 시각화',
+    '05–07 · 모델 학습 — 회귀·분류·앙상블·차원 축소·추천 시스템, PyTorch 신경망 학습, 텍스트 벡터화와 Transformer 기반 전이 학습',
+    '08 · LLM — 프롬프트 설계, OpenAI API와 LangChain을 활용한 RAG, LangGraph, 소형 언어 모델 미세 조정',
+    '09 · 멀티모달 — CNN과 Vision Transformer, 이미지 설명 생성과 시각 질의응답, 이미지 생성, 영상 기반 RAG와 LangSmith를 활용한 응답 평가',
+    '10–11 · 웹 서비스 — HTML·CSS·JavaScript, DOM 이벤트와 비동기 API 호출, Django ORM·세션과 챗봇 구현',
+    '12 · 운영 기초 — Linux 파일·권한·프로세스 관리와 셸 스크립트, AWS IAM·비용 관리·네트워크 기초'
   ],
   chart: {
     type: 'images',
