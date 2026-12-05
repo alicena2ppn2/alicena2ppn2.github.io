@@ -42,10 +42,6 @@ const projectData = {
     {
       text: 'Research Paper',
       url: 'https://yoonstudy.tistory.com/43'
-    },
-    {
-      text: 'Patent Application',
-      url: '#'
     }
   ],
   keyDetails: 'BC-SCMM(Binary Coded Secure Channel Measurement) 기법을 개발하여 Wi-Fi 다중 접근점 환경에서의 채널 보안을 획기적으로 개선했습니다. 시뮬레이션 및 실제 네트워크 환경에서의 광범위한 실험을 통해 성능을 검증했습니다.',

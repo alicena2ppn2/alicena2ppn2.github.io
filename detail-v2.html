@@ -44,10 +44,14 @@
         .nav-links { display: flex; gap: 2.5rem; font-size: 0.9rem; font-weight: 400; }
         .nav-links a:hover { text-decoration: underline; }
         /* 홈으로 — 예전처럼 제목 위 글씨 링크 */
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 700; margin-bottom: 2rem; transition: opacity 0.3s; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 700; margin-bottom: 1.25rem; transition: opacity 0.3s; }
         .back-link:hover { opacity: 0.6; }
 
         .wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+        /* PC: 본문 좌우 끝을 상단 메뉴와 같은 선(화면 폭 5%)에 맞춤 — 왼쪽은 Portfolio 로고, 오른쪽은 메뉴 끝 */
+        @media (min-width: 901px) {
+            .wrap { margin: 0; max-width: none; padding-left: calc(5vw / 1.1); padding-right: calc(5vw / 1.1); }
+        }
 
         /* ── 공통 라벨 · 점선 행 ── */
         .meta-label { font-size: 0.65rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; white-space: nowrap; }
@@ -64,6 +68,14 @@
         .page-title { font-size: clamp(2.3rem, 4.5vw, 3.2rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1.02; text-transform: uppercase; word-break: keep-all; }
         .page-title .accent { color: var(--accent); }
         .page-subtitle { margin-top: 1.25rem; font-size: 1rem; color: #6b7280; max-width: 40rem; }
+        /* PC: 큰 번호(01 등)를 아래 정보 칸(Duration) 시작 선에 맞춤 — 아래 사진·정보 칸과 같은 비율의 2칸 */
+        @media (min-width: 901px) {
+            .header-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
+            .header-top .header-left { grid-column: span 8; }
+            .header-top .number-big { grid-column: span 4; justify-self: start; }
+            .header.wide .header-top { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+            .header.wide .header-top .header-left, .header.wide .header-top .number-big { grid-column: auto; }
+        }
         .number-big { font-size: clamp(5rem, 11vw, 8rem); font-weight: 900; line-height: 1; opacity: 0.1; letter-spacing: -0.04em; }
         .number-big img { width: 7rem; height: 7rem; object-fit: contain; opacity: 1; }
         .number-big img.round { object-fit: cover; border-radius: 22%; }
@@ -84,15 +96,18 @@
             box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); transform: translateY(3rem);
         }
         .hero-arch i { color: #fff; font-size: 120px; }
-        .hero-panel.media { padding: 1.5rem; }
+        .hero-panel.media { padding: 0.75rem; }
         /* 이미지를 꽉 차게: 바깥 여백 줄이기 (chart.tight) */
-        .hero-panel.media.tight { padding: 1.1rem; }
+        .hero-panel.media.tight { padding: 0.6rem; }
         .hero-panel.media.tight .media-inner { padding: 0.9rem; }
         /* 흰 배경 스크린샷이 바탕과 섞이지 않게 얇은 테두리·그림자 (chart.framed, 라이트 모드만) */
         html:not([data-theme="dark"]) .hero-panel.media.framed .hero-images img { border: 1px solid var(--frame, rgba(0, 0, 0, 0.08)); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); }
         .media-inner { background: #fff; border-radius: 1.75rem; padding: 1.25rem; overflow: hidden; }
         .media-title { font-size: 0.8rem; font-weight: 700; color: #666; margin-bottom: 0.75rem; }
         .media-desc { font-size: 0.8rem; color: #888; margin-top: 0.75rem; }
+        .media-desc a { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+        .media-desc a:hover { text-decoration: underline; }
+        #demo { scroll-margin-top: 7rem; }
         .project-video { width: 100%; display: block; border-radius: 1.25rem; background: #000; aspect-ratio: 16 / 9; object-fit: contain; }
         .video-hint { font-size: 0.75rem; color: #999; margin-top: 0.625rem; }
         .hero-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: center; }
@@ -101,14 +116,38 @@
         .hero-images figcaption { font-size: 0.72rem; color: #98a1b0; text-align: center; margin-top: 0.5rem; }
         #galleryImages img { max-width: 100%; border-radius: 0.75rem; }
 
+        /* 기본: 사진 70% · 오른쪽 정보 30% (데스크톱만, heroWide: false 이면 예전 8:4) */
+        @media (min-width: 901px) {
+            .hero-grid.wide { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+            .hero-grid.wide .hero-panel, .hero-grid.wide .hero-side { grid-column: auto; }
+        }
         .hero-side { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
         .meta-rows > * + * { margin-top: 1.5rem; }
         .meta-row { display: flex; align-items: flex-start; }
         .meta-row .meta-label { padding-top: 0.2rem; }
         .meta-row .dotted-line { align-self: flex-start; margin-top: 0.75rem; margin-bottom: 0; }
         .link-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; max-width: 68%; }
+        /* 세로형 정보 칸: 라벨 위·값 아래, 왼쪽 정렬 (Project 그룹 기본, 나머지는 예전 점선·오른쪽 정렬) */
+        .meta-rows.stacked > * + * { margin-top: 0; }
+        .meta-rows.stacked .meta-row { display: block; padding: 1.1rem 0; border-top: 1px solid #ececec; }
+        .meta-rows.stacked .meta-row:first-child { border-top: 0; padding-top: 0; }
+        .meta-rows.stacked .meta-label { display: block; padding-top: 0; margin-bottom: 0.5rem; }
+        .meta-rows.stacked .dotted-line { display: none; }
+        .meta-rows.stacked .meta-value { display: block; text-align: left; max-width: none; color: #555; }
+        .meta-rows.stacked .meta-value .mv-head { display: block; color: #111; font-weight: 700; }
+        .meta-rows.stacked .meta-value ul { list-style: none; margin: 0.35rem 0 0; padding: 0; }
+        .meta-rows.stacked .meta-value li { position: relative; padding-left: 0.85rem; margin-top: 0.3rem; line-height: 1.5; }
+        .meta-rows.stacked .meta-value li::before { content: '·'; position: absolute; left: 0.1rem; color: #aaa; font-weight: 700; }
+        .meta-rows.stacked .link-row { justify-content: flex-start; max-width: none; }
+        html[data-theme="dark"] .meta-rows.stacked .meta-row { border-top-color: rgba(255,255,255,0.1); }
+        html[data-theme="dark"] .meta-rows.stacked .meta-value { color: inherit; opacity: 0.85; }
+        html[data-theme="dark"] .meta-rows.stacked .meta-value .mv-head { color: inherit; }
         .link-chip { font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 9999px; border: 1px solid #111; transition: background 0.2s, color 0.2s; }
         .link-chip:hover { background: #000; color: #fff; }
+        /* 주소 없는 링크(url 생략)는 클릭 불가 라벨로 */
+        .link-chip.no-url { border-color: #ccc; color: #888; cursor: default; }
+        .link-chip.no-url:hover { background: transparent; color: #888; }
+        html[data-theme="dark"] .link-chip.no-url, html[data-theme="dark"] .link-chip.no-url:hover { background: transparent; color: #8a8580; border-color: #5a5652; }
         .quote-card { background: #fff; padding: 2rem; border-radius: 1.5rem; }
         .quote-card p { font-size: 0.875rem; color: #6b7280; line-height: 1.65; }
         .quote-by { margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
@@ -118,13 +157,13 @@
 
         /* ── PHASE 섹션 (왼쪽 고정 제목 + 오른쪽 본문) ── */
         .phases { background: #fff; padding: 5.5rem 0 8rem; }
-        .phase { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4rem; align-items: start; }
+        .phase { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); /* 제목 30% · 내용 70% */ gap: 3.25rem; align-items: start; }
         .phase + .phase { margin-top: 8rem; }
-        .phase-head { grid-column: span 4; position: sticky; top: 8rem; }
+        .phase-head { grid-column: auto; position: sticky; top: 8rem; }
         .phase-head .meta-label { display: block; margin-bottom: 1rem; }
         .phase-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 1.5rem; word-break: keep-all; }
         .phase-head p { font-size: 0.875rem; color: #6b7280; line-height: 1.65; }
-        .phase-body { grid-column: span 8; min-width: 0; }
+        .phase-body { grid-column: auto; min-width: 0; }
         .phase-body > * + * { margin-top: 3rem; }
         .lead { font-size: 1.2rem; line-height: 1.75; color: #222; }
 
@@ -236,7 +275,7 @@
             .hero-panel, .hero-side, .phase-head, .phase-body { grid-column: auto; min-width: 0; }
             .meta-value, .link-row { max-width: 75%; }
             .hero-panel { border-radius: 28px; }
-            .hero-panel.media { padding: 0.75rem; }
+            .hero-panel.media { padding: 0.5rem; }
             .media-inner { border-radius: 1.25rem; padding: 0.875rem; }
             .phase-head { position: static; }
             .phases, .stack { padding: 5rem 0; }
@@ -504,9 +543,24 @@
 
         function renderMeta(data) {
             const rows = document.getElementById('metaRows');
+            // 세로형 정보 칸은 Project 그룹만 기본 (metaStyle: 'stacked' | 'classic' 으로 개별 지정 가능)
+            const stacked = data.metaStyle
+                ? data.metaStyle === 'stacked'
+                : (THEMES[data.id] || {}).group === 'Project';
+            rows.classList.toggle('stacked', stacked);
+            // item.list: true — 첫 줄은 굵게, 나머지는 글머리 목록으로 (그 외엔 줄 그대로)
+            const stackValue = v => {
+                const lines = String(v).split(/<br\s*\/?>/i).map(x => x.trim()).filter(Boolean);
+                if (lines.length < 2) return v;
+                const [head, ...rest] = lines;
+                return `<span class="mv-head">${head}</span>` + (lines.length > 2
+                    ? `<ul>${rest.map(l => `<li>${l}</li>`).join('')}</ul>`
+                    : rest.join('<br>'));
+            };
             // 분야별로 정리된 기술 스택은 아래 Tech Stack 섹션에서 보여 줌
             let html = (data.metaInfo || []).filter(item => !stackGroupsFrom(item)).map(item => {
-                const value = item.tags ? item.tags.join(' · ') : item.value;
+                let value = item.tags ? item.tags.join(' · ') : item.value;
+                if (stacked && item.list && !item.tags) value = stackValue(value);
                 return `<div class="meta-row">
                         <span class="meta-label">${item.label}</span>
                         <div class="dotted-line"></div>
@@ -517,8 +571,9 @@
                 html += `<div class="meta-row">
                         <span class="meta-label">Links</span>
                         <div class="dotted-line"></div>
-                        <div class="link-row">${data.links.map(l =>
-                            `<a class="link-chip" href="${l.url}" target="_blank" rel="noopener">${l.text} ↗</a>`).join('')}</div>
+                        <div class="link-row">${data.links.map(l => l.url
+                            ? `<a class="link-chip" href="${l.url}" target="_blank" rel="noopener">${l.text} ↗</a>`
+                            : `<span class="link-chip no-url">${l.text}</span>`).join('')}</div>
                     </div>`;
             }
             rows.innerHTML = html;
@@ -546,12 +601,13 @@
                     v.src = data.demo.src;
                 }
             }, 0);
+            // id="demo" — 페이지 안에서 #demo 로 바로 이동할 수 있게
             return phase(num, `${data.demo.title || 'Demo'}.`, '',
                 `${data.demo.desc ? `<p class="demo-desc">${data.demo.desc}</p>` : ''}
                  <div class="demo-frame">
                     <video id="demoVideo" class="project-video" controls muted loop playsinline preload="none"></video>
                     <p class="video-hint" id="demoHint">화면에 들어오면 음소거로 자동 재생됩니다 — 소리는 <strong>🔊</strong> 로 켜주세요</p>
-                 </div>`);
+                 </div>`).replace('<div class="phase">', '<div class="phase" id="demo">');
         }
 
         function renderProject() {
@@ -574,6 +630,8 @@
 
             // 오른쪽 정보 · 인용 카드
             renderMeta(data);
+            document.getElementById('heroGrid').classList.toggle('wide', data.heroWide !== false);
+            document.querySelector('.header').classList.toggle('wide', data.heroWide !== false);
             if (data.impact) {
                 document.getElementById('quoteCard').style.display = 'block';
                 document.getElementById('quoteText').textContent = `“${strip(data.impact)}”`;
@@ -615,11 +673,19 @@
                             </div>
                         </div>`));
                 }
-                const demo = renderDemo(data, n);
-                if (demo) { phases.push(demo); n++; }
+                // demo.last: true 이면 시연 영상을 맨 마지막 Phase로
+                const demoLast = data.demo && data.demo.last;
+                if (!demoLast) {
+                    const demo = renderDemo(data, n);
+                    if (demo) { phases.push(demo); n++; }
+                }
                 (data.sections || []).forEach(sec => {
                     phases.push(phase(n++, sec.title, '', `<div class="section-body">${sec.content}</div>`));
                 });
+                if (demoLast) {
+                    const demo = renderDemo(data, n);
+                    if (demo) { phases.push(demo); n++; }
+                }
             }
             document.getElementById('phases').innerHTML = phases.join('');
 

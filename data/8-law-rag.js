@@ -57,7 +57,7 @@ const projectData = {
       label: 'Role',
       value:
         'Frontend Developer<br>' +
-        '상담 UI 및 AI 서비스 화면 구현' +
+        '상담 UI 및 AI 서비스 화면 구현<br>' +
         '테스트 케이스 설계 및 서비스 통합' 
     },
     {
@@ -239,13 +239,14 @@ const projectData = {
 
   chart: {
     type: 'images',
-    title: '로디 (Rody)',
     desc: 'Road + Buddy — 사용자의 길을 함께 찾아주는 동반자. 대기·입력 감지·듣는 중·생각 중·답변 중·오류 상태를 각각 다른 Sprite Animation으로 표현합니다.',
     columns: 'minmax(0, 1fr)',
     framed: true,
+    frameColor: 'rgba(0, 0, 0, 0.18)',
     images: [
-      { src: 'images/rodi1-crop.png' },
-      { src: 'images/rodi2.png' }
+      { src: 'images/rodi.png' },
+      { src: 'images/rodi2.png' },
+      { src: 'images/rodi1-crop.png' }
     ]
   }
 };

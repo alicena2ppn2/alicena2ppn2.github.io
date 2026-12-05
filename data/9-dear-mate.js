@@ -105,6 +105,7 @@ const projectData = {
     },
     {
       label: 'Role',
+      list: true,
       value:
         'Frontend Developer<br>' +
         '모바일 앱 (Expo · React Native) 구현<br>' +
@@ -850,9 +851,23 @@ const projectData = {
   ],
 
   chart: {
-    type: 'video',
-    src: 'images/dearmate-demo.mp4',
+    type: 'images',
+    columns: 'repeat(3, minmax(0, 1fr))',
+    gap: '0.7rem',
+    tight: true,
+    framed: true,
+    images: [
+      { src: 'images/dearmate.png' },
+      { src: 'images/dearmate2.png' },
+      { src: 'images/dearmate3.png' }
+    ],
+    desc: 'DearMate 앱 화면 및 SNS · <a href="#demo">데모 영상 보러가기 →</a>'
+  },
+
+  demo: {
     title: 'Demo',
-    desc: 'DearMate 앱 실제 구동 화면 — AI 페르소나와의 대화, 기억 기반 응답, 음성 인터페이스'
+    desc: 'DearMate 앱 실제 구동 화면 — AI 페르소나와의 대화, 기억 기반 응답, 음성 인터페이스',
+    src: 'images/dearmate-demo.mp4',
+    last: true
   }
 };
