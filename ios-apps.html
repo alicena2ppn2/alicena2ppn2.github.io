@@ -41,7 +41,7 @@ main{max-width:1280px;margin:0.25rem auto 0;padding:0 3rem;}
 .pp-head-right{display:flex;flex-direction:column;align-items:flex-end;gap:1rem;flex-shrink:0;}
 .head-glyph{width:4rem;height:4rem;border-radius:50%;border:2px solid #000;display:flex;align-items:center;justify-content:center;}
 .head-glyph i{font-size:1.75rem;}
-.head-pill{height:3rem;padding:0 1.75rem;border-radius:9999px;background:#fdd2eb;color:#ec4899;display:flex;align-items:center;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.head-pill{height:3rem;padding:0 1.75rem;border-radius:9999px;background:#fdd2eb;color:#ec4899;display:flex;align-items:center;font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
 
 /* 프로젝트 카드 */
 .pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem;}
@@ -52,10 +52,9 @@ a.pp-card{cursor:pointer;}
 .pp-card:hover{transform:translateY(-5px);}
 .pp-top{width:100%;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;}
 .pp-num{font-size:2.25rem;font-weight:900;opacity:0.1;line-height:1;letter-spacing:-0.04em;}
-.pp-top i{font-size:1.5rem;}
-.pp-avatar{width:6.5rem;aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:1.25rem;}
+.pp-avatar{width:6.5rem;aspect-ratio:1/1;border-radius:22%; /* 앱 아이콘 모양: 네모 + 둥근 모서리 */display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:1.25rem;}
 .pp-avatar > i{font-size:3.25rem;}
-.pp-logo{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;}
+.pp-logo{width:100%;height:100%;object-fit:cover;border-radius:22%;display:block;}
 /* 다크 테마: 앱 로고는 색 보정(어둡게 덮기·채도) 없이 원래 색 그대로 */
 html[data-theme="dark"] .pp-card .pp-avatar.has-logo{filter:none !important;box-shadow:none !important;}
 /* 다크 테마에서만: Nowlist 로고 색 진하게 */
@@ -66,7 +65,7 @@ html[data-theme="dark"] .pp-logo[data-app="personal-writeday"]{filter:brightness
 .pp-card h3{font-size:1.75rem;font-weight:800;letter-spacing:-0.025em;text-transform:uppercase;margin-bottom:0.5rem;}
 .pp-card .meta-label{display:block;margin-bottom:1rem;white-space:normal;}
 .pp-desc{font-size:0.8rem;color:#6b7280;line-height:1.7;margin-bottom:1.4rem;max-width:26rem;word-break:keep-all;}
-.pp-rows{width:100%;}
+.pp-rows{width:100%;margin-bottom:1.25rem;} /* 카드 맨 아래 빈 줄 하나 */
 .pp-rows > * + *{margin-top:0.5rem;}
 .pp-row{display:flex;align-items:flex-end;text-align:left;}
 .pp-row .meta-value{white-space:normal;text-align:right;max-width:70%;}
@@ -165,7 +164,7 @@ const APPS = [
     description: '떠오른 아이디어를 바로 기록하고<br>Spark → Growing → Ready → Done<br>4단계로 키워 가는 앱',
     tags: ['React Native', 'TypeScript', 'Supabase'],
     logo: 'images/idea.png',
-    icon: 'ph-lightbulb', badge: 'ph-sparkle', bg: '#fdd2eb', fg: '#f472b6'
+    icon: 'ph-lightbulb', bg: '#fdd2eb', fg: '#f472b6'
   },
   {
     id: 'personal-nowlist',
@@ -174,7 +173,7 @@ const APPS = [
     description: '할 일, 일정, 주간 시간표를 한 화면에서 관리하고<br>에브리타임 시간표와 휴대폰 캘린더까지 불러오는 앱',
     tags: ['React Native', 'Expo'],
     logo: 'images/nowlist.png',
-    icon: 'ph-calendar-check', badge: 'ph-check-circle', bg: '#cde9fb', fg: '#38a3e0'
+    icon: 'ph-calendar-check', bg: '#cde9fb', fg: '#38a3e0'
   },
   {
     id: 'personal-writeday',
@@ -183,18 +182,17 @@ const APPS = [
     description: '"내일 두시 엄마와 쇼핑"처럼 평소 말투로 적으면 캘린더 일정과 미리 알림으로 등록되는 앱',
     tags: ['Swift', 'EventKit', 'WidgetKit', 'Foundation Models'],
     logo: 'images/writeday.png',
-    icon: 'ph-note-pencil', badge: 'ph-calendar-plus', bg: '#cdeed9', fg: '#34b26a'
+    icon: 'ph-note-pencil', bg: '#cdeed9', fg: '#34b26a'
   }
 ];
 
 const pad = n => String(n).padStart(2, '0');
 
-document.getElementById('countPill').textContent = `${APPS.length} Apps`;
+document.getElementById('countPill').textContent = 'Apps';
 document.getElementById('ppGrid').innerHTML = APPS.map((p, i) => `
   <a class="pp-card" href="detail-v2.html?id=${p.id}">
     <div class="pp-top">
       <span class="pp-num">${pad(i + 1)}</span>
-      <i class="${p.badge}" style="color:${p.fg}"></i>
     </div>
     <div class="pp-avatar${p.logo ? ' has-logo' : ''}" style="background:${p.bg}">
       ${p.logo ? `<img class="pp-logo" data-app="${p.id}" src="${p.logo}" alt="${p.title} 로고" style="${p.logoStyle || ''}">` : `<i class="${p.icon}" style="color:${p.fg}"></i>`}

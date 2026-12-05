@@ -52,6 +52,12 @@ main{max-width:1280px;margin:0 auto;padding:0 3rem;margin-top:2rem;}
 .row-num{font-size:3.75rem;font-weight:900;opacity:0.1;width:6rem;flex-shrink:0;letter-spacing:-0.04em;line-height:1;}
 .chip{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .chip i{font-size:1.5rem;}
+/* 앱 항목: 아이콘 자리에 앱 로고 (같은 크기·둥근 사각형) */
+.chip.app-logo{overflow:hidden;background:none;}
+.chip.app-logo img{width:100%;height:100%;object-fit:cover;display:block;}
+html[data-theme="dark"] .rows .chip.app-logo{background:none !important;border:0;}
+html[data-theme="dark"] .chip.app-logo img[data-app="personal-nowlist"]{filter:saturate(1.3) brightness(0.95);}
+html[data-theme="dark"] .chip.app-logo img[data-app="personal-writeday"]{filter:brightness(0.88);}
 .row-body{flex-grow:1;min-width:0;}
 .row-title{font-size:1.75rem;font-weight:900;letter-spacing:-0.04em;line-height:1.15;word-break:keep-all;}
 .row-meta{display:flex;flex-wrap:wrap;gap:0.5rem 2rem;margin-top:1rem;}
@@ -220,9 +226,9 @@ const ITEMS = [
   { id: '5-cybersecurity-club', year: '2024', title: '융합보안 학술 동아리',        start: '', end: '', type: 'Club',     role: 'Cryptography · Write-up', icon: 'ph-shield-checkered', bg: '#e0e7ff', fg: '#6366f1' },
 
   // ↓ 연도 미정 (맨 아래, 제목 없음)
-  { id: 'personal-app',         year: '', title: 'idea-archive iOS',           start: '', end: '', type: 'Personal', role: 'Mobile App',            icon: 'ph-lightbulb',        bg: '#fdd2eb', fg: '#f472b6' },
-  { id: 'personal-nowlist',     year: '', title: 'Nowlist iOS',                start: '', end: '', type: 'Personal', role: 'Mobile App',            icon: 'ph-calendar-check',   bg: '#cde9fb', fg: '#38a3e0' },
-  { id: 'personal-writeday',    year: '', title: 'Writeday iOS',               start: '', end: '', type: 'Personal', role: 'Mobile App',            icon: 'ph-note-pencil',      bg: '#cdeed9', fg: '#34b26a' }
+  { id: 'personal-app',         year: '', title: 'idea-archive iOS',           start: '', end: '', type: 'Personal', role: 'Mobile App',            icon: 'ph-lightbulb',        bg: '#fdd2eb', fg: '#f472b6', logo: 'images/idea.png' },
+  { id: 'personal-nowlist',     year: '', title: 'Nowlist iOS',                start: '', end: '', type: 'Personal', role: 'Mobile App',            icon: 'ph-calendar-check',   bg: '#cde9fb', fg: '#38a3e0', logo: 'images/nowlist.png' },
+  { id: 'personal-writeday',    year: '', title: 'Writeday iOS',               start: '', end: '', type: 'Personal', role: 'Mobile App',            icon: 'ph-note-pencil',      bg: '#cdeed9', fg: '#34b26a', logo: 'images/writeday.png' }
 ];
 
 const pad = n => String(n).padStart(2, '0');
@@ -233,16 +239,19 @@ function link(item) {
 }
 
 function row(item, i) {
-  const period = item.start ? (item.end && item.end !== item.start ? `${item.start} — ${item.end}` : item.start) : (item.year || '미정');
+  // 기간 정보가 없으면(시작일·연도 모두 없음) Period 줄을 빼요
+  const period = item.start ? (item.end && item.end !== item.start ? `${item.start} — ${item.end}` : item.start) : (item.year || '');
   return `
     <a class="row" href="${link(item)}">
       <span class="row-num">${pad(i + 1)}</span>
       <span class="row-kicker">${item.type}</span>
-      <div class="chip" style="background:${item.bg};--c:${item.fg}"><i class="${item.icon}" style="color:${item.fg}"></i></div>
+      ${item.logo
+        ? `<div class="chip app-logo"><img src="${item.logo}" alt="${item.title} 로고" data-app="${item.id}"></div>`
+        : `<div class="chip" style="background:${item.bg};--c:${item.fg}"><i class="${item.icon}" style="color:${item.fg}"></i></div>`}
       <div class="row-body">
         <h3 class="row-title">${item.title}</h3>
         <div class="row-meta">
-          <div class="meta"><span class="meta-label">Period</span><div class="dotted-line"></div><span class="meta-value">${period}</span></div>
+          ${period ? `<div class="meta"><span class="meta-label">Period</span><div class="dotted-line"></div><span class="meta-value">${period}</span></div>` : ''}
           <div class="meta"><span class="meta-label">Type</span><div class="dotted-line"></div><span class="meta-value">${item.type}</span></div>
           <div class="meta"><span class="meta-label">Role</span><div class="dotted-line"></div><span class="meta-value">${item.role}</span></div>
         </div>
