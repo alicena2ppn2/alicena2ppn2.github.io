@@ -64,10 +64,12 @@ html[data-theme="dark"] .pp-logo[data-app="personal-writeday"]{filter:brightness
 .pp-badge{position:absolute;bottom:0;right:0.5rem;width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,0.05);}
 .pp-card h3{font-size:1.75rem;font-weight:800;letter-spacing:-0.025em;text-transform:uppercase;margin-bottom:0.5rem;}
 .pp-card .meta-label{display:block;margin-bottom:1rem;white-space:normal;}
+.pp-card .pp-sub{font-size:0.75rem;color:var(--sub,#888);font-weight:600;} /* 앱 이름 밑 한 줄 소개: 앱 색(한 단계 진하게) */
+html[data-theme="dark"] .pp-card .pp-sub{color:var(--sub-dark,#aaa) !important;}
 .pp-desc{font-size:0.8rem;color:#6b7280;line-height:1.7;margin-bottom:1.4rem;max-width:26rem;word-break:keep-all;}
 .pp-rows{width:100%;margin-bottom:1.25rem;} /* 카드 맨 아래 빈 줄 하나 */
 .pp-rows > * + *{margin-top:0.5rem;}
-.pp-row{display:flex;align-items:flex-end;text-align:left;}
+.pp-row{display:flex;align-items:flex-end;text-align:left;padding:0 0.4rem;} /* 좌우 공백 한 칸 정도 */
 .pp-row .meta-value{white-space:normal;text-align:right;max-width:70%;}
 .pp-row a.meta-value:hover{text-decoration:underline;}
 
@@ -164,7 +166,7 @@ const APPS = [
     description: '떠오른 아이디어를 바로 기록하고<br>Spark → Growing → Ready → Done<br>4단계로 키워 가는 앱',
     tags: ['React Native', 'TypeScript', 'Supabase'],
     logo: 'images/idea.png',
-    icon: 'ph-lightbulb', bg: '#fdd2eb', fg: '#f472b6'
+    icon: 'ph-lightbulb', bg: '#fdd2eb', fg: '#f472b6', sub: '#db2777'
   },
   {
     id: 'personal-nowlist',
@@ -173,16 +175,16 @@ const APPS = [
     description: '할 일, 일정, 주간 시간표를 한 화면에서 관리하고<br>에브리타임 시간표와 휴대폰 캘린더까지 불러오는 앱',
     tags: ['React Native', 'Expo'],
     logo: 'images/nowlist.png',
-    icon: 'ph-calendar-check', bg: '#cde9fb', fg: '#38a3e0'
+    icon: 'ph-calendar-check', bg: '#cde9fb', fg: '#38a3e0', sub: '#0284c7'
   },
   {
     id: 'personal-writeday',
     title: 'Writeday',
     subtitle: '적으면 일정이 되는 메모',
-    description: '"내일 두시 엄마와 쇼핑"처럼 평소 말투로 적으면 캘린더 일정과 미리 알림으로 등록되는 앱',
+    description: '"내일 두시 엄마와 쇼핑"처럼 평소 말투로 적으면<br>캘린더 일정과 미리 알림으로 등록되는 앱',
     tags: ['Swift', 'EventKit', 'WidgetKit', 'Foundation Models'],
     logo: 'images/writeday.png',
-    icon: 'ph-note-pencil', bg: '#cdeed9', fg: '#34b26a'
+    icon: 'ph-note-pencil', bg: '#cdeed9', fg: '#34b26a', sub: '#16a34a'
   }
 ];
 
@@ -198,7 +200,7 @@ document.getElementById('ppGrid').innerHTML = APPS.map((p, i) => `
       ${p.logo ? `<img class="pp-logo" data-app="${p.id}" src="${p.logo}" alt="${p.title} 로고" style="${p.logoStyle || ''}">` : `<i class="${p.icon}" style="color:${p.fg}"></i>`}
     </div>
     <h3>${p.title}</h3>
-    <span class="meta-label">${p.subtitle}</span>
+    <span class="meta-label pp-sub" style="--sub:${p.sub};--sub-dark:${p.fg}">${p.subtitle}</span>
     <p class="pp-desc">${p.description}</p>
     <div class="pp-rows">
       <div class="pp-row"><span class="meta-label" style="margin:0">Stack</span><div class="dotted-line"></div><span class="meta-value">${p.tags.join(' · ')}</span></div>
