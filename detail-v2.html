@@ -75,6 +75,8 @@
             .header-top .number-big { grid-column: span 4; justify-self: start; }
             .header.wide .header-top { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
             .header.wide .header-top .header-left, .header.wide .header-top .number-big { grid-column: auto; }
+            /* 앱 로고가 있는 페이지(앱 상세)는 예전처럼 오른쪽 끝에 */
+            .header.has-logo .header-top .number-big { justify-self: end; }
         }
         .number-big { font-size: clamp(5rem, 11vw, 8rem); font-weight: 900; line-height: 1; opacity: 0.1; letter-spacing: -0.04em; }
         .number-big img { width: 7rem; height: 7rem; object-fit: contain; opacity: 1; }
@@ -632,6 +634,7 @@
             renderMeta(data);
             document.getElementById('heroGrid').classList.toggle('wide', data.heroWide !== false);
             document.querySelector('.header').classList.toggle('wide', data.heroWide !== false);
+            document.querySelector('.header').classList.toggle('has-logo', !!num.querySelector('img'));
             if (data.impact) {
                 document.getElementById('quoteCard').style.display = 'block';
                 document.getElementById('quoteText').textContent = `“${strip(data.impact)}”`;
