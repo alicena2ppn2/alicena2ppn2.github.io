@@ -45,6 +45,14 @@ const projectData = {
     'MySQL DB 설계 및 데이터 관계 구성',
     'Folium 기반 지도 시각화 및 사용자 경험 최적화'
   ],
+  sections: [
+    {
+      title: 'Dashboard.',
+      content:
+        '<p class="demo-desc" style="margin-bottom:1.25rem;">주차장 이름으로 검색하고, 운영 여부와 결제 수단으로 걸러 볼 수 있는 Streamlit 화면</p>' +
+        '<div class="demo-frame"><img src="images/carpark.png" alt="주차장 검색 대시보드 화면" loading="lazy" style="width:100%;display:block;border-radius:1rem;border:1px solid rgba(0,0,0,0.08);"></div>'
+    }
+  ],
   chart: {
     type: 'erd',
     title: 'Database ERD',
