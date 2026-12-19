@@ -49,10 +49,10 @@ const projectData = {
     type: 'erd',
     title: 'Database ERD',
     desc: '▸ 주차장, 주소, 운영시간, 결제방식, 리뷰, 차량 등록 정보를 통합한 데이터베이스 설계',
-    svg: `<svg viewBox="0 30 1050 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'Noto Sans KR',sans-serif;">
+    svg: `<svg viewBox="0 50 1050 596" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'Noto Sans KR',sans-serif;">
           <line x1="300" y1="205" x2="440" y2="140" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
           <line x1="175" y1="300" x2="175" y2="390" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
-          <line x1="175" y1="300" x2="175" y2="520" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="175" y1="300" x2="175" y2="536" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
           <line x1="300" y1="250" x2="440" y2="310" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
           <line x1="660" y1="125" x2="755" y2="125" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
 
@@ -79,11 +79,11 @@ const projectData = {
           <text x="44" y="463" font-size="16" fill="#0a8a4a">FK</text><text x="68" y="463" font-size="16" fill="#2e2e33">pl_id</text>
           <text x="44" y="483" font-size="16" fill="#74747c">· start_time, end_time</text>
 
-          <rect x="30" y="520" width="270" height="91" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
-          <rect x="30" y="520" width="270" height="32" rx="6" fill="#cde6d6"/>
-          <text x="165" y="542" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">payment_type</text>
-          <text x="44" y="573" font-size="16" fill="#0a8a4a">PK</text><text x="68" y="573" font-size="16" fill="#2e2e33">pay_name</text>
-          <text x="44" y="593" font-size="16" fill="#0a8a4a">FK</text><text x="68" y="593" font-size="16" fill="#2e2e33">pl_id</text>
+          <rect x="30" y="536" width="270" height="91" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
+          <rect x="30" y="536" width="270" height="32" rx="6" fill="#cde6d6"/>
+          <text x="165" y="558" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">payment_type</text>
+          <text x="44" y="589" font-size="16" fill="#0a8a4a">PK</text><text x="68" y="589" font-size="16" fill="#2e2e33">pay_name</text>
+          <text x="44" y="609" font-size="16" fill="#0a8a4a">FK</text><text x="68" y="609" font-size="16" fill="#2e2e33">pl_id</text>
 
           <rect x="440" y="310" width="250" height="131" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
           <rect x="440" y="310" width="250" height="32" rx="6" fill="#cde6d6"/>
