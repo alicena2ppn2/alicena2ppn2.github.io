@@ -50,56 +50,56 @@ const projectData = {
     title: 'Database ERD',
     desc: '▸ 주차장, 주소, 운영시간, 결제방식, 리뷰, 차량 등록 정보를 통합한 데이터베이스 설계',
     svg: `<svg viewBox="0 30 1050 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'Noto Sans KR',sans-serif;">
-          <line x1="300" y1="205" x2="440" y2="140" stroke="rgba(124,109,250,0.6)" stroke-width="2" stroke-dasharray="5,4"/>
-          <line x1="175" y1="300" x2="175" y2="390" stroke="rgba(124,109,250,0.6)" stroke-width="2" stroke-dasharray="5,4"/>
-          <line x1="175" y1="300" x2="175" y2="520" stroke="rgba(124,109,250,0.6)" stroke-width="2" stroke-dasharray="5,4"/>
-          <line x1="300" y1="250" x2="440" y2="310" stroke="rgba(124,109,250,0.6)" stroke-width="2" stroke-dasharray="5,4"/>
-          <line x1="660" y1="125" x2="755" y2="125" stroke="rgba(124,109,250,0.6)" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="300" y1="205" x2="440" y2="140" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="175" y1="300" x2="175" y2="390" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="175" y1="300" x2="175" y2="520" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="300" y1="250" x2="440" y2="310" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="660" y1="125" x2="755" y2="125" stroke="#5fa57d" stroke-width="2" stroke-dasharray="5,4"/>
 
-          <rect x="440" y="70" width="220" height="111" rx="6" fill="white" stroke="rgba(124,109,250,0.5)" stroke-width="2"/>
-          <rect x="440" y="70" width="220" height="32" rx="6" fill="rgba(124,109,250,0.22)"/>
-          <text x="550" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1fa8">address</text>
-          <text x="452" y="123" font-size="16" fill="#5b4ef0">PK</text><text x="474" y="123" font-size="16" fill="#3a3a5c">address_code</text>
-          <text x="452" y="143" font-size="16" fill="#6b6b8a">· sd_name, ssg_name</text>
-          <text x="452" y="163" font-size="16" fill="#6b6b8a">· gemd_name</text>
+          <rect x="440" y="70" width="220" height="111" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
+          <rect x="440" y="70" width="220" height="32" rx="6" fill="#cde6d6"/>
+          <text x="550" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">address</text>
+          <text x="452" y="123" font-size="16" fill="#0a8a4a">PK</text><text x="478" y="123" font-size="16" fill="#2e2e33">address_code</text>
+          <text x="452" y="143" font-size="16" fill="#74747c">· sd_name, ssg_name</text>
+          <text x="452" y="163" font-size="16" fill="#74747c">· gemd_name</text>
 
-          <rect x="30" y="150" width="270" height="150" rx="6" fill="white" stroke="rgba(124,109,250,0.5)" stroke-width="2"/>
-          <rect x="30" y="150" width="270" height="32" rx="6" fill="rgba(124,109,250,0.22)"/>
-          <text x="165" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1fa8">parking_lot</text>
-          <text x="44" y="202" font-size="16" fill="#5b4ef0">PK</text><text x="68" y="202" font-size="16" fill="#3a3a5c">pl_id</text>
-          <text x="44" y="222" font-size="16" fill="#5b4ef0">FK</text><text x="68" y="222" font-size="16" fill="#3a3a5c">address_code</text>
-          <text x="44" y="242" font-size="16" fill="#6b6b8a">· pl_name, capacity</text>
-          <text x="44" y="262" font-size="16" fill="#6b6b8a">· is_free, base_fee</text>
-          <text x="44" y="282" font-size="16" fill="#6b6b8a">· op_days, pl_type</text>
+          <rect x="30" y="150" width="270" height="150" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
+          <rect x="30" y="150" width="270" height="32" rx="6" fill="#cde6d6"/>
+          <text x="165" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">parking_lot</text>
+          <text x="44" y="202" font-size="16" fill="#0a8a4a">PK</text><text x="68" y="202" font-size="16" fill="#2e2e33">pl_id</text>
+          <text x="44" y="222" font-size="16" fill="#0a8a4a">FK</text><text x="68" y="222" font-size="16" fill="#2e2e33">address_code</text>
+          <text x="44" y="242" font-size="16" fill="#74747c">· pl_name, capacity</text>
+          <text x="44" y="262" font-size="16" fill="#74747c">· is_free, base_fee</text>
+          <text x="44" y="282" font-size="16" fill="#74747c">· op_days, pl_type</text>
 
-          <rect x="30" y="390" width="270" height="111" rx="6" fill="white" stroke="rgba(124,109,250,0.5)" stroke-width="2"/>
-          <rect x="30" y="390" width="270" height="32" rx="6" fill="rgba(124,109,250,0.22)"/>
-          <text x="165" y="412" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1fa8">operation_time</text>
-          <text x="44" y="443" font-size="16" fill="#5b4ef0">PK</text><text x="68" y="443" font-size="16" fill="#3a3a5c">op_type</text>
-          <text x="44" y="463" font-size="16" fill="#5b4ef0">FK</text><text x="68" y="463" font-size="16" fill="#3a3a5c">pl_id</text>
-          <text x="44" y="483" font-size="16" fill="#6b6b8a">· start_time, end_time</text>
+          <rect x="30" y="390" width="270" height="111" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
+          <rect x="30" y="390" width="270" height="32" rx="6" fill="#cde6d6"/>
+          <text x="165" y="412" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">operation_time</text>
+          <text x="44" y="443" font-size="16" fill="#0a8a4a">PK</text><text x="68" y="443" font-size="16" fill="#2e2e33">op_type</text>
+          <text x="44" y="463" font-size="16" fill="#0a8a4a">FK</text><text x="68" y="463" font-size="16" fill="#2e2e33">pl_id</text>
+          <text x="44" y="483" font-size="16" fill="#74747c">· start_time, end_time</text>
 
-          <rect x="30" y="520" width="270" height="91" rx="6" fill="white" stroke="rgba(124,109,250,0.5)" stroke-width="2"/>
-          <rect x="30" y="520" width="270" height="32" rx="6" fill="rgba(124,109,250,0.22)"/>
-          <text x="165" y="542" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1fa8">payment_type</text>
-          <text x="44" y="573" font-size="16" fill="#5b4ef0">PK</text><text x="68" y="573" font-size="16" fill="#3a3a5c">pay_name</text>
-          <text x="44" y="593" font-size="16" fill="#5b4ef0">FK</text><text x="68" y="593" font-size="16" fill="#3a3a5c">pl_id</text>
+          <rect x="30" y="520" width="270" height="91" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
+          <rect x="30" y="520" width="270" height="32" rx="6" fill="#cde6d6"/>
+          <text x="165" y="542" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">payment_type</text>
+          <text x="44" y="573" font-size="16" fill="#0a8a4a">PK</text><text x="68" y="573" font-size="16" fill="#2e2e33">pay_name</text>
+          <text x="44" y="593" font-size="16" fill="#0a8a4a">FK</text><text x="68" y="593" font-size="16" fill="#2e2e33">pl_id</text>
 
-          <rect x="440" y="310" width="250" height="131" rx="6" fill="white" stroke="rgba(124,109,250,0.5)" stroke-width="2"/>
-          <rect x="440" y="310" width="250" height="32" rx="6" fill="rgba(124,109,250,0.22)"/>
-          <text x="565" y="332" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1fa8">n_pkreviews</text>
-          <text x="454" y="363" font-size="16" fill="#5b4ef0">PK</text><text x="478" y="363" font-size="16" fill="#3a3a5c">category_code</text>
-          <text x="454" y="383" font-size="16" fill="#5b4ef0">FK</text><text x="478" y="383" font-size="16" fill="#3a3a5c">pl_id</text>
-          <text x="454" y="403" font-size="16" fill="#6b6b8a">· pk_name, review_txt</text>
-          <text x="454" y="423" font-size="16" fill="#6b6b8a">· review_date, crawled_at</text>
+          <rect x="440" y="310" width="250" height="131" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
+          <rect x="440" y="310" width="250" height="32" rx="6" fill="#cde6d6"/>
+          <text x="565" y="332" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">n_pkreviews</text>
+          <text x="454" y="363" font-size="16" fill="#0a8a4a">PK</text><text x="478" y="363" font-size="16" fill="#2e2e33">category_code</text>
+          <text x="454" y="383" font-size="16" fill="#0a8a4a">FK</text><text x="478" y="383" font-size="16" fill="#2e2e33">pl_id</text>
+          <text x="454" y="403" font-size="16" fill="#74747c">· pk_name, review_txt</text>
+          <text x="454" y="423" font-size="16" fill="#74747c">· review_date, crawled_at</text>
 
-          <rect x="755" y="70" width="260" height="131" rx="6" fill="white" stroke="rgba(124,109,250,0.5)" stroke-width="2"/>
-          <rect x="755" y="70" width="260" height="32" rx="6" fill="rgba(124,109,250,0.22)"/>
-          <text x="885" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1fa8">car_registration</text>
-          <text x="768" y="123" font-size="16" fill="#5b4ef0">FK</text><text x="792" y="123" font-size="16" fill="#3a3a5c">address_code</text>
-          <text x="768" y="143" font-size="16" fill="#6b6b8a">· sd_name, ssg_name</text>
-          <text x="768" y="163" font-size="16" fill="#6b6b8a">· total_gov, total_prv</text>
-          <text x="768" y="183" font-size="16" fill="#6b6b8a">· total_com</text>
+          <rect x="755" y="70" width="260" height="131" rx="6" fill="white" stroke="#7db895" stroke-width="2"/>
+          <rect x="755" y="70" width="260" height="32" rx="6" fill="#cde6d6"/>
+          <text x="885" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5a35">car_registration</text>
+          <text x="768" y="123" font-size="16" fill="#0a8a4a">FK</text><text x="792" y="123" font-size="16" fill="#2e2e33">address_code</text>
+          <text x="768" y="143" font-size="16" fill="#74747c">· sd_name, ssg_name</text>
+          <text x="768" y="163" font-size="16" fill="#74747c">· total_gov, total_prv</text>
+          <text x="768" y="183" font-size="16" fill="#74747c">· total_com</text>
         </svg>`
   }
 };

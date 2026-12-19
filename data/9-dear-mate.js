@@ -101,7 +101,7 @@ const projectData = {
     {
       label: 'Duration',
       value:
-        '약 3개월<br>프로젝트 · 기획부터 배포·운영까지'
+        '3 months<br>프로젝트 · 기획부터 배포·운영까지'
     },
     {
       label: 'Role',

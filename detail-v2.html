@@ -67,6 +67,9 @@
         .tag-year { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #9ca3af; }
         .page-title { font-size: clamp(2.3rem, 4.5vw, 3.2rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1.02; text-transform: uppercase; word-break: keep-all; }
         .page-title .accent { color: var(--accent); }
+        /* 태그(Project 등)를 제목 마지막 줄 옆에 붙이기 */
+        .page-title .tag-row { display: inline-flex; vertical-align: baseline; margin: 0; font-size: 10px; line-height: 1.5; white-space: nowrap; }
+        .tag-year:empty { display: none; }
         .page-subtitle { margin-top: 1.25rem; font-size: 1rem; color: #6b7280; max-width: 40rem; }
         /* PC: 큰 번호(01 등)를 아래 정보 칸(Duration) 시작 선에 맞춤 — 아래 사진·정보 칸과 같은 비율의 2칸 */
         @media (min-width: 901px) {
@@ -485,7 +488,7 @@
             panel.className = 'hero-panel media';
             let inner = '';
             if (chart.type === 'threshold') {
-                inner = `<canvas id="projectChart" height="140"></canvas>`;
+                inner = `<canvas id="projectChart" height="172"></canvas>`;
             } else if (chart.type === 'erd' && chart.svg) {
                 inner = `<div style="overflow-x:auto;">${chart.svg}</div>`;
             } else if (chart.type === 'gallery') {
@@ -621,6 +624,10 @@
             document.getElementById('tagPill').textContent = theme.group;
             document.getElementById('tagYear').textContent = findPeriod(data.metaInfo);
             renderTitle(data.title);
+            // 태그(Project 등)를 제목 마지막 줄 옆에 붙이기
+            document.getElementById('pageTitle').append(' ', document.querySelector('.tag-row'));
+            // Car Park Search만 태그를 살짝 위로
+            if (data.id === '2-carpark-search') document.querySelector('.tag-row').style.transform = 'translateY(-3px)';
             document.getElementById('pageSubtitle').textContent = data.subtitle || '';
             const num = document.getElementById('projectNumber');
             if (data.icon && /\.(png|jpe?g|svg)$/i.test(data.icon)) {

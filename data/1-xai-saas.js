@@ -7,7 +7,13 @@ const projectData = {
   pills: [
     'Explainable AI',
     'Machine Learning',
-    'Dashboard'
+    'Dashboard',
+    'Python',
+    'PyTorch',
+    'scikit-learn',
+    'SHAP',
+    'Pandas',
+    'Streamlit'
   ],
   overview: {
     title: 'Overview',

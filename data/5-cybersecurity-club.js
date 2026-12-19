@@ -16,7 +16,7 @@ const projectData = {
   metaInfo: [
     {
       label: 'Duration',
-      value: '6개월'
+      value: '6 months'
     },
     {
       label: 'Activities',

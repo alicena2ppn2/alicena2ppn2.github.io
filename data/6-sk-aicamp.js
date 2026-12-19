@@ -67,7 +67,7 @@ const projectData = {
     type: 'images',
     columns: 'minmax(0, 470px)',
     center: true,
-    panelMax: '610px',
+    panelMax: '534px',
     images: [
       'images/skcamp-crop.jpg'
     ]
