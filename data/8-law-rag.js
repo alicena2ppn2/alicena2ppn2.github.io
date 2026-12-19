@@ -246,7 +246,7 @@ const projectData = {
     images: [
       { src: 'images/rodi.png' },
       { src: 'images/rodi2.png' },
-      { src: 'images/rodi1-crop.png' }
+      { src: 'images/rodi1.png' }
     ]
   }
 };
